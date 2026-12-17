@@ -19,9 +19,21 @@ public static partial class AboutWindow
         foreach (Match m in Url().Matches(text))
         {
             block.Inlines.Add(new Run(text[at..m.Index]));
-            var link = new Hyperlink(new Run(m.Value)) { NavigateUri = new Uri(m.Value), ToolTip = Core.Loc.T("Open in the browser") };
-            link.RequestNavigate += (_, e) => Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
-            block.Inlines.Add(link);
+            // Prose and licence notices may place punctuation immediately after a URL.
+            var address = m.Value.TrimEnd('.', ',', ';', ':', '!', '?', ']', '}', '"', '»', '”');
+            if (Uri.TryCreate(address, UriKind.Absolute, out var uri) &&
+                (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+            {
+                var link = new Hyperlink(new Run(address)) { NavigateUri = uri, ToolTip = Core.Loc.T("Open in the browser") };
+                link.RequestNavigate += (_, e) => Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+                block.Inlines.Add(link);
+                block.Inlines.Add(new Run(m.Value[address.Length..]));
+            }
+            else
+            {
+                // A malformed URL remains readable as plain text; it must not prevent About opening.
+                block.Inlines.Add(new Run(m.Value));
+            }
             at = m.Index + m.Length;
         }
         block.Inlines.Add(new Run(text[at..]));
