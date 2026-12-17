@@ -11,7 +11,7 @@ public static class Loc
 {
     /// <summary>The languages offered, each named in itself; English first, the default.</summary>
     public static readonly IReadOnlyList<(string Code, string Name)> Languages =
-        [("en", "English"), ("it", "Italiano"), ("de", "Deutsch"), ("fr", "Français")];
+        [("en", "English"), ("it", "Italiano"), ("de", "Deutsch"), ("fr", "Français"), ("pl", "Polski")];
 
     static Dictionary<string, string> _map = [];
 

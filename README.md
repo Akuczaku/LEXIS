@@ -65,7 +65,7 @@ installs the same exe for the current user instead, with a Start menu entry and 
 `LEXIS-<version>-win-x64.zip` holds the exe, its `.sha256`, the presentation PDF, the release notes and the
 CHANGELOG. The WebView2
 runtime, which Windows 11 already has, is needed only for the HTML previews and the map.
-The interface is in English, Italian, German and French (Settings). Settings > Interface > Theme
+The interface is in English, Italian, German, French and Polish (Settings). Settings > Interface > Theme
 chooses Classic, or Modern in light or dark; the theme applies at the next start. Settings > Interface >
 Text size and Icon size (100-200 %) enlarge the whole interface at once, menus and tooltips included,
 drawn as vectors with no loss of sharpness.
