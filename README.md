@@ -1,3 +1,5 @@
+**English** | [Polski](README_PL.md)
+
 # LEXIS — Mobile Forensics Analysis, powered by the LEAPPs
 
 LEXIS is a mobile forensics analysis platform for Windows, built on **ALEAPP** (Android) and **iLEAPP** (iOS):
